@@ -3,7 +3,7 @@
 > [!NOTE]
 > See [bash aliases documentation](https://github.com/legerch/develop-memo/blob/master/Operating%20System/Linux/Common/linux-terminal.md) for more details
 
-Saved from : Ubuntu 26.04.1 LTS - Kernel 7.0.0-42-generic - 28/10/2026 :
+Saved from : Ubuntu 26.04.1 LTS - Kernel 7.0.0-43-generic - 19/11/2026 :
 
 ```shell
 ##########################
@@ -789,6 +789,7 @@ alias bash-aliases-update-doc='save-custom-bash-aliases ${_FILE_BASH_ALIASES} "$
 alias env-edit-vi='sudo vi /etc/environment'
 alias syscfg-edit-vi='sudo vi /etc/sysctl.conf && memo-syscfg'
 alias memo-syscfg='_sysctl-validate-properties "range.field.property"'
+alias unlock-session='loginctl unlock-sessions'
 
 # Use to manage TIO related files
 alias tio-edit='code -n ${_DIR_TIO_CFG}'
