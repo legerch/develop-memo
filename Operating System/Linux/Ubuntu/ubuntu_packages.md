@@ -538,7 +538,8 @@ sudo snap install spotify
 ```
 
 > [!TIP]
-> For better integration with **Gnome**, we can use an extension which provide tray icons and controls:
+> For better integration with **Gnome**, we can use extensions which provide tray icons and controls:
+> - [Now Playing][now-playing-home] (see [source repository][now-playing-repo])
 > - [Spotify Controls][spotify-extension-home] (see [source repository][spotify-extension-repo])
 
 ## 11.4. Smileys
@@ -677,6 +678,8 @@ Useful properties :
 [snapcraft-documentation]: https://snapcraft.io/docs
 [snap-package-thunderbird]: https://snapcraft.io/thunderbird
 
+[now-playing-home]: https://extensions.gnome.org/extension/10736/now-playing-card/
+[now-playing-repo]: https://github.com/epogonii/nowplaying-card
 [spotify-extension-home]: https://extensions.gnome.org/extension/7406/spotify-controls/
 [spotify-extension-repo]: https://github.com/Sonath21/spotify-controls
 
