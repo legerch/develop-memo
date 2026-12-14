@@ -3,7 +3,7 @@
 > [!NOTE]
 > See [bash aliases documentation](https://github.com/legerch/develop-memo/blob/master/Operating%20System/Linux/Common/linux-terminal.md) for more details
 
-Saved from : Ubuntu 26.04.1 LTS - Kernel 7.0.0-43-generic - 19/11/2026 :
+Saved from : Ubuntu 26.04.1 LTS - Kernel 7.0.0-48-generic - 14/12/2026 :
 
 ```shell
 ##########################
@@ -12,7 +12,7 @@ Saved from : Ubuntu 26.04.1 LTS - Kernel 7.0.0-43-generic - 19/11/2026 :
 ##########################
 
 # Function to set terminal title
-function default-ps1-set-title()
+function _tab-title-default-ps1()
 {
     if [[ -z "$ORIG" ]]; then
         ORIG="$PS1"
@@ -21,9 +21,28 @@ function default-ps1-set-title()
     PS1="${ORIG}${TITLE}"
 }
 
-function set-title()
+function tab-title()
 {
-    TERM_TITLE="$@"
+    TERM_TITLE="$*"
+    printf "\e]0;%s\a" "$TERM_TITLE"
+}
+
+function _tab-new-term()
+{
+    local term="${1}"
+    local title="${2}"
+    local dir="${3:-$PWD}"
+    
+    "$term" --tab --working-directory="$dir" -- env TERM_TITLE="$title" bash
+}
+
+function tab-new()
+{
+    # Ubuntu 26.04 LTS
+    _tab-new-term ptyxis "$@"
+
+    # Ubuntu 24.04 LTS
+    # _tab-new-term gnome-terminal "$@"
 }
 
 ##########################
@@ -816,10 +835,9 @@ alias custom-raw2rgbpnm='${_DIR_WORKSPACES}/workspace-vscode/raw2rgbpnm/raw2rgbp
 alias memo-yavta='printf "raw10: yavta -f SGRBG16 -s 648x648 -c8 -F/tmp/frame-#.bin /dev/video0\nraw8: yavta -f SGRBG8 -s 640x640 -c8 -F/tmp/frame-#.bin /dev/video0\nyuyv: yavta -f YUYV -s 640x640 -c8 -F/tmp/frame-#.bin /dev/video0\n"'
 alias memo-raw2rgbpnm='printf "raw10: raw2rgbpnm -s 648x648 -f SGRBG10 frame-000000.bin frame-000000.ppm\nraw8: raw2rgbpnm -s 640x640 -f SGRBG8 frame-000000.bin frame-000000.ppm\nyuyv: raw2rgbpnm -s 640x640 -f YUYV frame-000000.bin frame-000000.ppm\n"'
 
+alias custom-qt-creator-13.0.2='${_DIR_PACKAGES_STANDALONE}/qtcreator-13.0.2/bin/qtcreator'
 alias custom-caesium='${_DIR_PACKAGES_STANDALONE}/caesium/Caesium_Image_Compressor-x86_64_v2.6.0_ubu20_qt66.AppImage'
 alias custom-doxygen='${_BIN_DOXYGEN_CUSTOM}'
-alias custom-klogg='${_DIR_PACKAGES_STANDALONE}/klogg/klogg-24.11.0.1685-x86_64.AppImage'
-alias custom-qt-creator-13.0.2='${_DIR_PACKAGES_STANDALONE}/qtcreator-13.0.2/bin/qtcreator'
 
 ##
 # Pi specific aliases
