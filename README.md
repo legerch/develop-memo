@@ -5,6 +5,7 @@ Some parts are really detailled, some are brief and some are still in constructi
 
 **Table of contents:**
 
+- [AI](AI/)
 - [Arduino](Arduino/)
 - [Bit-operators](Bit%20operators/)
 - [C](C/)
