@@ -58,6 +58,7 @@ This file list all needed packages for **Ubuntu OS** according to each usage.
 - [10. Graphics libraries](#10-graphics-libraries)
 - [11. Multimedia tools](#11-multimedia-tools)
   - [11.1. Generic](#111-generic)
+  - [Images](#images)
   - [11.2. GStreamer](#112-gstreamer)
   - [11.3. Music](#113-music)
   - [11.4. Smileys](#114-smileys)
@@ -511,6 +512,11 @@ sudo apt install libreoffice # a PPA also exist for libreoffice
 sudo snap install discord
 ``` 
 
+## Images
+
+Useful image tools:
+- [Flameshot][flameshot-home]
+
 ## 11.2. GStreamer
 
 List of plugins:
@@ -622,6 +628,7 @@ Useful properties :
 [developer-toolbox]: https://beta.flathub.org/apps/me.iepure.devtoolbox
 [dwservice-home]: https://www.dwservice.net/fr/home.html
 [eyedropper-repository]: https://github.com/FineFindus/eyedropper
+[flameshot-home]: https://flameshot.org/
 [gearlevel-repository]: https://github.com/mijorus/gearlever
 [git-app-commit]: https://apps.gnome.org/fr/app/re.sonny.Commit/
 [gitkraken-doc-install]: https://support.gitkraken.com/how-to-install/
